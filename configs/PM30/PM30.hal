@@ -24,6 +24,8 @@ addf [HMOT](CARD0).write         servo-thread
 setp [HMOT](CARD0).dpll.01.timer-us -50
 setp [HMOT](CARD0).stepgen.timer-number 1
 
+source Probe_preload.hal
+
 # external output signals
 
 
@@ -260,15 +262,16 @@ net coolant-flood     <=  iocontrol.0.coolant-flood
 #  Red = 14
 #  Black = 15
 #  Yellow = 16
-net probe-in <= [HMOT](CARD0).7i76.0.0.input-13
-net probe-in => or2.1.in0
+# probe stuff via EasyProbe done in Probe_postgui.hal
+#net probe-in <= [HMOT](CARD0).7i76.0.0.input-13
+#net probe-in => or2.1.in0
 net ztouch-normal <= [HMOT](CARD0).7i76.0.0.input-14-not
 net ztouch-normal => or2.1.in1
 net ztouch-overtravel <= [HMOT](CARD0).7i76.0.0.input-15-not
 net ztouch-overtravel => or2.0.in1
 
 
-net touchoff or2.1.out     =>  motion.probe-input
+#net touchoff or2.1.out     =>  motion.probe-input
 
 # ---jogwheel signals to mesa encoder - shared MPG---
 
